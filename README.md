@@ -28,7 +28,21 @@ Student registration backend built with Java, Spring Boot and Maven, with Docker
 
 ## Configuration
 
-Set your own local database connection in `src/main/resources/application.properties` using the `spring.datasource.url`, `spring.datasource.username` and `spring.datasource.password` properties. Use local credentials only and do not commit real passwords to the repository.
+Database settings are read from environment variables. Set these in your shell, IDE run configuration, or deployment environment before starting the app:
+
+- `DB_URL` — JDBC URL for your MySQL database (defaults to a local MySQL database if unset)
+- `DB_USERNAME` — database username
+- `DB_PASSWORD` — database password
+
+See `.env.example` for the variable names. Never commit real credentials to the repository, and do not put a real password in `application.properties`.
+
+Example (macOS/Linux):
+
+```bash
+export DB_URL="jdbc:mysql://localhost:3306/studentdb"
+export DB_USERNAME="your-database-username"
+export DB_PASSWORD="your-database-password"
+```
 
 ## Run locally
 
@@ -48,7 +62,7 @@ On Windows, use `mvnw.cmd spring-boot:run` instead.
 
 ```bash
 docker build -t smart-student .
-docker run -p 8080:8080 smart-student
+docker run -p 8080:8080 -e DB_URL -e DB_USERNAME -e DB_PASSWORD smart-student
 ```
 
 The container exposes port 8080. A reachable, configured MySQL database is still required.
